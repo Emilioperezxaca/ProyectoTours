@@ -1,0 +1,5 @@
+Tour guiado kayak;Rio Maullin;4
+Visita frutillar;frutillar;4
+Pesca rio;maullin;8
+Tour lago Llanquihue;llanquihue;8
+Excursión volcán Osorno;Osorno;10
