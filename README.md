@@ -16,5 +16,5 @@ ProyectoTours/
 │   │   └── resources/
 │   │       └── datos.txt
 └── README.md
-Desde Carpeta ui se debe ejecutar la clase Main del proyecto.
+Desde Carpeta ui se debe ejecutar la clase Main del proyecto, el cual muestra los datos ademas de filtrar por tour igual o mayor a 8 horas
 
