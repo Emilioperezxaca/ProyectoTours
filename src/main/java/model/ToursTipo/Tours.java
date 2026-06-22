@@ -1,4 +1,4 @@
-package model;
+package model.ToursTipo;
 
 /*
 Clase que represesenta los datos como tipo de tour,
