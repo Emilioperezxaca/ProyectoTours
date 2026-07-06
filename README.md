@@ -1,36 +1,16 @@
-Proyecto: Llanquihue Tour 
-Descripcion: Este proyecto consta de mejorar la información y prepararla para el usuario, realizando filtro, y extrayenbdo inmformacion desde txt y excel, robusteciendo la informacion interna de la agencia.
+# LlanquihueTourApp
 
-ProyectoTours/
-├── src/
-│   ├── main/
-│   │   ├── java/
-│   │   │   ├── app/
-│   │   │   │   └── Main.java
-│   │   │   ├── data/
-│   │   │   │   └── GestorDatos.java
-│   │   │   ├── model/
-│   │   │   │   ├── Colaboradores/
-│   │   │   │   │   ├── Guias.java
-│   │   │   │   │   ├── Operadores.java
-│   │   │   │   │   └── Personal.java
-│   │   │   │   ├── DatosClientes/
-│   │   │   │   │   ├── Clientes.java
-│   │   │   │   │   ├── Direccion.java
-│   │   │   │   │   └── Rut.java
-│   │   │   │   ├── Proveedores/
-│   │   │   │   │   └── Proveedores.java
-│   │   │   │   └── ToursTipo/
-│   │   │   │       └── Tours.java
-│   │   │   └── util/
-│   │   │       └── RutInvalidoException.java
-│   │   └── resources/
-│   │       ├── datos.txt
-│   │       └── datos.xlsx
-│   └── test/
-│       └── ...
-├── pom.xml
-└── README.md
+## 🎯 Objetivo de esta semana
+Implementar la jerarquía de clases para modelar distintos tipos de Servicios Turísticos aplicando herencia y polimorfismo en Java.
 
-Desde Carpeta app se debe ejecutar la clase Main del proyecto, el cual muestra los datos ademas de filtrar por tour igual o mayor a 8 horas y leer desde dos tipos de datos txt y excel.
+##Clases creadas
+- ServicioTuristico
+- RutaGastronomica
+- PaseoLacustre
+- ExcursionCultural
+- GestorServicios
+- Main
 
+## ▶️ Instrucciones para ejecutar Main
+javac -d out src/main/java/app/model/ToursTipo/*.java src/main/java/app/data/*.java src/main/java/app/ui/Main.java
+java -cp out app.ui.Main
