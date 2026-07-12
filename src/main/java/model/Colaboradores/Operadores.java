@@ -1,26 +1,19 @@
 package model.Colaboradores;
 
+import model.Persona;
+import model.Registrable;
+
 /**
- * Clase que muestra los operadores disponibles
- * con su nombre y servicio prestado
+ * Clase que representa a los operadores de la empresa,
+ * mostrando su información personal y el servicio que prestan.
  */
+public class Operadores extends Persona implements Registrable {
 
-public class Operadores {
-
-    private String nombre;
     private String servicio;
 
-    public Operadores(String nombre, String servicio) {
-        this.nombre = nombre;
+    public Operadores(String nombre, String apellido, String rut, int edad, String servicio) {
+        super(nombre, apellido, rut, edad);
         this.servicio = servicio;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
     }
 
     public String getServicio() {
@@ -33,9 +26,18 @@ public class Operadores {
 
     @Override
     public String toString() {
-        return "Operadores{" +
-                "nombre='" + nombre + '\'' +
+        return "Operador{" +
+                "nombre='" + getNombre() + " " + getApellido() + '\'' +
+                ", rut='" + getRut() + '\'' +
+                ", edad=" + getEdad() +
                 ", servicio='" + servicio + '\'' +
                 '}';
+    }
+
+    // Implementación del método abstracto de Registrable
+    @Override
+    public String mostrarResumen() {
+        return "Operador: " + getNombre() + " " + getApellido() +
+                " | Servicio: " + servicio;
     }
 }

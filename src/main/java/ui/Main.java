@@ -1,21 +1,41 @@
 package ui;
 
-import data.GestorServicio;
-import model.ToursTipo.ServicioTuristico;
+import javax.swing.JOptionPane;
+import java.util.ArrayList;
+import model.Registrable;
+import model.Colaboradores.Guias;
+import model.Colaboradores.Vehiculos;
 
 public class Main {
+
     public static void main(String[] args) {
-        // Instanciamos el gestor
-        GestorServicio gestor = new GestorServicio();
+        ArrayList<Registrable> entidades = new ArrayList<>();
 
-        // Cargamos los servicios turísticos
-        ServicioTuristico[] servicios = gestor.cargarServicios();
+        // Ingreso de datos para un Guía
+        String nombreGuia = JOptionPane.showInputDialog("Ingrese nombre del guía:");
+        String apellidoGuia = JOptionPane.showInputDialog("Ingrese apellido del guía:");
+        String rutGuia = JOptionPane.showInputDialog("Ingrese RUT del guía:");
+        int edadGuia = Integer.parseInt(JOptionPane.showInputDialog("Ingrese edad del guía:"));
+        String servicioGuia = JOptionPane.showInputDialog("Ingrese servicio que presta el guía:");
 
-        // Mostramos cada servicio con su toString()
-        System.out.println("=== Lista de Servicios Turísticos ===");
-        for (ServicioTuristico servicio : servicios) {
-            System.out.println(servicio);
+        Guias guia = new Guias(nombreGuia, apellidoGuia, rutGuia, edadGuia, servicioGuia);
+        entidades.add(guia);
+
+        // Ingreso de datos para un Vehículo
+        String tipoVehiculo = JOptionPane.showInputDialog("Ingrese tipo de vehículo (bus, van, etc.):");
+        int capacidadVehiculo = Integer.parseInt(JOptionPane.showInputDialog("Ingrese capacidad del vehículo:"));
+        String patenteVehiculo = JOptionPane.showInputDialog("Ingrese patente del vehículo:");
+
+        Vehiculos vehiculo = new Vehiculos(tipoVehiculo, capacidadVehiculo, patenteVehiculo);
+        entidades.add(vehiculo);
+
+        // Mostrar resumen de objetos creados
+        StringBuilder resumen = new StringBuilder("=== Resumen de Entidades ===\n");
+        for (Registrable entidad : entidades) {
+            resumen.append(entidad.toString()).append("\n");
         }
+
+        JOptionPane.showMessageDialog(null, resumen.toString(), "Resumen", JOptionPane.INFORMATION_MESSAGE);
     }
 }
 

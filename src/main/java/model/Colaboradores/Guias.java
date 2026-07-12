@@ -1,26 +1,19 @@
 package model.Colaboradores;
 
+import model.Persona;
+import model.Registrable;
+
 /**
- * Clase que muestra los guias disponibles para atander
- * por nombre y servicio que presta.
+ * Clase que representa a los guías disponibles para atender,
+ * mostrando su nombre y el servicio que prestan.
  */
+public class Guias extends Persona implements Registrable {
 
-public class Guias {
-
-    private String nombre;
     private String servicio;
 
-    public Guias(String nombre, String servicio) {
-        this.nombre = nombre;
+    public Guias(String nombre, String apellido, String rut, int edad, String servicio) {
+        super(nombre, apellido, rut, edad);
         this.servicio = servicio;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
     }
 
     public String getServicio() {
@@ -33,9 +26,18 @@ public class Guias {
 
     @Override
     public String toString() {
-        return "Guias{" +
-                "nombre='" + nombre + '\'' +
+        return "Guía{" +
+                "nombre='" + getNombre() + " " + getApellido() + '\'' +
+                ", rut='" + getRut() + '\'' +
+                ", edad=" + getEdad() +
                 ", servicio='" + servicio + '\'' +
                 '}';
+    }
+
+    // Implementación del método abstracto de Registrable
+    @Override
+    public String mostrarResumen() {
+        return "Guía: " + getNombre() + " " + getApellido() +
+                " | Servicio: " + servicio;
     }
 }

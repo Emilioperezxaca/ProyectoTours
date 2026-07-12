@@ -1,38 +1,21 @@
 package model.DatosClientes;
 
+import model.Persona;
+import model.Registrable;
+
 /**
- * Clase que presenta los datos de clientes
- * como nombre,rut,telefono y direccion
+ * Clase que presenta los datos de clientes,
+ * incluyendo nombre, rut, teléfono y dirección.
  */
+public class Clientes extends Persona implements Registrable {
 
-public class Clientes {
-
-    private String nombre;
-    private Rut rut;
     private String telefono;
     private Direccion direccion;
 
-    public Clientes(String nombre, Rut rut, String telefono, Direccion direccion) {
-        this.nombre = nombre;
-        this.rut = rut;
+    public Clientes(String nombre, String apellido, String rut, int edad, String telefono, Direccion direccion) {
+        super(nombre, apellido, rut, edad);
         this.telefono = telefono;
         this.direccion = direccion;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public Rut getRut() {
-        return rut;
-    }
-
-    public void setRut(Rut rut) {
-        this.rut = rut;
     }
 
     public String getTelefono() {
@@ -53,11 +36,20 @@ public class Clientes {
 
     @Override
     public String toString() {
-        return "Clientes{" +
-                "nombre='" + nombre + '\'' +
-                ", rut=" + rut +
+        return "Cliente{" +
+                "nombre='" + getNombre() + " " + getApellido() + '\'' +
+                ", rut='" + getRut() + '\'' +
+                ", edad=" + getEdad() +
                 ", telefono='" + telefono + '\'' +
                 ", direccion=" + direccion +
                 '}';
+    }
+
+    // Implementación del método abstracto de Registrable
+    @Override
+    public String mostrarResumen() {
+        return "Cliente: " + getNombre() + " " + getApellido() +
+                " | Teléfono: " + telefono +
+                " | Ciudad: " + direccion.getCiudad();
     }
 }

@@ -1,26 +1,19 @@
 package model.Proveedores;
 
+import model.Persona;
+import model.Registrable;
+
 /**
- * Clase que muestra nuestros proveedores
- * y el giro que no presta
+ * Clase que representa a los proveedores de la empresa,
+ * mostrando su información personal y el giro que prestan.
  */
+public class Proveedores extends Persona implements Registrable {
 
-public class Proveedores {
-
-    private String nombre;
     private String giro;
 
-    public Proveedores(String nombre, String giro) {
-        this.nombre = nombre;
+    public Proveedores(String nombre, String apellido, String rut, int edad, String giro) {
+        super(nombre, apellido, rut, edad);
         this.giro = giro;
-    }
-
-    public String getNombre() {
-        return nombre;
-    }
-
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
     }
 
     public String getGiro() {
@@ -33,9 +26,18 @@ public class Proveedores {
 
     @Override
     public String toString() {
-        return "Proveedores{" +
-                "nombre='" + nombre + '\'' +
+        return "Proveedor{" +
+                "nombre='" + getNombre() + " " + getApellido() + '\'' +
+                ", rut='" + getRut() + '\'' +
+                ", edad=" + getEdad() +
                 ", giro='" + giro + '\'' +
                 '}';
+    }
+
+    // Implementación del método abstracto de Registrable
+    @Override
+    public String mostrarResumen() {
+        return "Proveedor: " + getNombre() + " " + getApellido() +
+                " | Giro: " + giro;
     }
 }
