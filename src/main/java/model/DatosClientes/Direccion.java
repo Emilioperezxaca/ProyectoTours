@@ -1,20 +1,19 @@
 package model.DatosClientes;
 
 /**
- * Clase que muestra la direccion de nuestros clientes
- * por calle ciudad y region
+ * Clase que representa la dirección de un cliente
+ * compuesta por calle, ciudad y región.
  */
-
 public class Direccion {
 
-    public String calle;
-    public String ciudad;
-    public String region;
+    private String calle;
+    private String ciudad;
+    private String region;
 
     public Direccion(String calle, String ciudad, String region) {
-        this.calle = calle;
-        this.ciudad = ciudad;
-        this.region = region;
+        setCalle(calle);
+        setCiudad(ciudad);
+        setRegion(region);
     }
 
     public String getCalle() {
@@ -22,6 +21,9 @@ public class Direccion {
     }
 
     public void setCalle(String calle) {
+        if (calle == null || calle.isBlank()) {
+            throw new IllegalArgumentException("La calle no puede estar vacía.");
+        }
         this.calle = calle;
     }
 
@@ -30,6 +32,9 @@ public class Direccion {
     }
 
     public void setCiudad(String ciudad) {
+        if (ciudad == null || ciudad.isBlank()) {
+            throw new IllegalArgumentException("La ciudad no puede estar vacía.");
+        }
         this.ciudad = ciudad;
     }
 
@@ -38,15 +43,14 @@ public class Direccion {
     }
 
     public void setRegion(String region) {
+        if (region == null || region.isBlank()) {
+            throw new IllegalArgumentException("La región no puede estar vacía.");
+        }
         this.region = region;
     }
 
     @Override
     public String toString() {
-        return "Direccion{" +
-                "calle='" + calle + '\'' +
-                ", ciudad='" + ciudad + '\'' +
-                ", region='" + region + '\'' +
-                '}';
+        return calle + ", " + ciudad + ", " + region;
     }
 }

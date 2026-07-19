@@ -2,42 +2,34 @@ package model.Proveedores;
 
 import model.Persona;
 import model.Registrable;
+import model.DatosClientes.Direccion;
+import model.DatosClientes.Rut;
 
-/**
- * Clase que representa a los proveedores de la empresa,
- * mostrando su información personal y el giro que prestan.
- */
 public class Proveedores extends Persona implements Registrable {
+    private String tipoServicio;
 
-    private String giro;
-
-    public Proveedores(String nombre, String apellido, String rut, int edad, String giro) {
-        super(nombre, apellido, rut, edad);
-        this.giro = giro;
+    public Proveedores(String nombre, Rut rut, String telefono, String email, Direccion direccion, String tipoServicio) {
+        super(nombre, rut, telefono, email, direccion);
+        this.tipoServicio = tipoServicio;
     }
 
-    public String getGiro() {
-        return giro;
+    // Getter para tipoServicio
+    public String getTipoServicio() {
+        return tipoServicio;
     }
 
-    public void setGiro(String giro) {
-        this.giro = giro;
+    @Override
+    public void registrar() {
+        System.out.println("Proveedor registrado: " + getNombre() + " - Servicio: " + tipoServicio);
+    }
+
+    @Override
+    public void mostrarDatos() {
+        System.out.println(this.toString() + " - Servicio: " + tipoServicio);
     }
 
     @Override
     public String toString() {
-        return "Proveedor{" +
-                "nombre='" + getNombre() + " " + getApellido() + '\'' +
-                ", rut='" + getRut() + '\'' +
-                ", edad=" + getEdad() +
-                ", giro='" + giro + '\'' +
-                '}';
-    }
-
-    // Implementación del método abstracto de Registrable
-    @Override
-    public String mostrarResumen() {
-        return "Proveedor: " + getNombre() + " " + getApellido() +
-                " | Giro: " + giro;
+        return super.toString() + " - Servicio: " + tipoServicio;
     }
 }

@@ -1,62 +1,31 @@
 package model;
 
-public class Persona {
-    // Atributos privados
+import model.DatosClientes.Direccion;
+import model.DatosClientes.Rut;
+
+public abstract class Persona {
     private String nombre;
-    private String apellido;
-    private String rut;   // identificador único en Chile
-    private int edad;
+    private Rut rut;
+    private String telefono;
+    private String email;
+    private Direccion direccion;
 
-
-    // Constructor
-    public Persona(String nombre, String apellido, String rut, int edad) {
+    public Persona(String nombre, Rut rut, String telefono, String email, Direccion direccion) {
         this.nombre = nombre;
-        this.apellido = apellido;
         this.rut = rut;
-        this.edad = edad;
+        this.telefono = telefono;
+        this.email = email;
+        this.direccion = direccion;
     }
 
-    // Getters y Setters
-    public String getNombre() {
-        return nombre;
-    }
+    public String getNombre() { return nombre; }
+    public Rut getRut() { return rut; }
+    public String getTelefono() { return telefono; }
+    public String getEmail() { return email; }
+    public Direccion getDireccion() { return direccion; }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
-    }
-
-    public String getApellido() {
-        return apellido;
-    }
-
-    public void setApellido(String apellido) {
-        this.apellido = apellido;
-    }
-
-    public String getRut() {
-        return rut;
-    }
-
-    public void setRut(String rut) {
-        this.rut = rut;
-    }
-
-    public int getEdad() {
-        return edad;
-    }
-
-    public void setEdad(int edad) {
-        this.edad = edad;
-    }
-
-    // Método toString para mostrar datos
     @Override
     public String toString() {
-        return "Persona{" +
-                "nombre='" + nombre + '\'' +
-                ", apellido='" + apellido + '\'' +
-                ", rut='" + rut + '\'' +
-                ", edad=" + edad +
-                '}';
+        return nombre + " - RUT: " + rut + " - Dirección: " + direccion;
     }
 }

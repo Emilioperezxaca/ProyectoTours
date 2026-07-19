@@ -2,42 +2,24 @@ package model.Colaboradores;
 
 import model.Persona;
 import model.Registrable;
+import model.DatosClientes.Direccion;
+import model.DatosClientes.Rut;
 
-/**
- * Clase que contiene la información básica del personal
- * disponible para atender.
- */
 public class Personal extends Persona implements Registrable {
+    private String cargo;
 
-    private int telefono;
-
-    public Personal(String nombre, String apellido, String rut, int edad, int telefono) {
-        super(nombre, apellido, rut, edad);
-        this.telefono = telefono;
-    }
-
-    public int getTelefono() {
-        return telefono;
-    }
-
-    public void setTelefono(int telefono) {
-        this.telefono = telefono;
+    public Personal(String nombre, Rut rut, String telefono, String email, Direccion direccion, String cargo) {
+        super(nombre, rut, telefono, email, direccion);
+        this.cargo = cargo;
     }
 
     @Override
-    public String toString() {
-        return "Personal{" +
-                "nombre='" + getNombre() + " " + getApellido() + '\'' +
-                ", rut='" + getRut() + '\'' +
-                ", edad=" + getEdad() +
-                ", telefono=" + telefono +
-                '}';
+    public void registrar() {
+        System.out.println("Personal registrado: " + getNombre() + " - Cargo: " + cargo);
     }
 
-    // Implementación del método abstracto de Registrable
     @Override
-    public String mostrarResumen() {
-        return "Personal: " + getNombre() + " " + getApellido() +
-                " | Teléfono: " + telefono;
+    public void mostrarDatos() {
+        System.out.println(this.toString() + " - Cargo: " + cargo);
     }
 }

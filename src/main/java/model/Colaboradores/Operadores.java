@@ -1,43 +1,42 @@
 package model.Colaboradores;
 
-import model.Persona;
 import model.Registrable;
 
-/**
- * Clase que representa a los operadores de la empresa,
- * mostrando su información personal y el servicio que prestan.
- */
-public class Operadores extends Persona implements Registrable {
-
+public class Operadores implements Registrable {
+    private String nombre;
+    private String apellido;
+    private String rut;
+    private int edad;
     private String servicio;
 
     public Operadores(String nombre, String apellido, String rut, int edad, String servicio) {
-        super(nombre, apellido, rut, edad);
+        this.nombre = nombre;
+        this.apellido = apellido;
+        this.rut = rut;
+        this.edad = edad;
         this.servicio = servicio;
     }
 
+    // Getter para servicio
     public String getServicio() {
         return servicio;
     }
 
-    public void setServicio(String servicio) {
-        this.servicio = servicio;
+    @Override
+    public void registrar() {
+        System.out.println("Operador registrado: " + nombre + " " + apellido);
+    }
+
+    @Override
+    public void mostrarDatos() {
+        System.out.println(this.toString());
     }
 
     @Override
     public String toString() {
-        return "Operador{" +
-                "nombre='" + getNombre() + " " + getApellido() + '\'' +
-                ", rut='" + getRut() + '\'' +
-                ", edad=" + getEdad() +
-                ", servicio='" + servicio + '\'' +
-                '}';
-    }
-
-    // Implementación del método abstracto de Registrable
-    @Override
-    public String mostrarResumen() {
-        return "Operador: " + getNombre() + " " + getApellido() +
-                " | Servicio: " + servicio;
+        return "Operador: " + nombre + " " + apellido +
+                " - RUT: " + rut +
+                " - Edad: " + edad +
+                " - Servicio: " + servicio;
     }
 }

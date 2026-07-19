@@ -1,54 +1,96 @@
 package data;
 
-import java.util.ArrayList;
-
-import model.Colaboradores.Vehiculos;
+import util.LectorClientes;
 import model.Registrable;
-import model.Colaboradores.Guias;
-import model.Colaboradores.Operadores;
-import model.Colaboradores.Personal;
-import model.DatosClientes.Clientes;
-import model.Proveedores.Proveedores;
+import model.DatosClientes.Cliente;
+import model.DatosClientes.Rut;
 import model.DatosClientes.Direccion;
+import model.Colaboradores.Personal;
+import model.Proveedores.Proveedores;
+
+import javax.swing.*;
+import java.util.ArrayList;
 
 public class GestorEntidades {
 
-    private ArrayList<Registrable> entidades;
+    private ArrayList<Registrable> entidadesManuales; // Personal y Proveedores ingresados
+    private ArrayList<Cliente> clientesArchivo;       // Clientes cargados desde archivo
 
     public GestorEntidades() {
-        entidades = new ArrayList<>();
+        entidadesManuales = new ArrayList<>();
+        clientesArchivo = new ArrayList<>();
     }
 
-    public void cargarEntidades() {
-        // Agregamos distintos objetos que implementan Registrable
-        entidades.add(new Guias("Pedro", "González", "12.345.678-9", 35, "Ruta Gastronómica"));
-        entidades.add(new Operadores("María", "López", "9.876.543-2", 40, "Excursión Cultural"));
-        entidades.add(new Personal("Juan", "Pérez", "11.223.344-5", 28, 987654321));
-        entidades.add(new Clientes("Ana", "Ramírez", "7.654.321-0", 30, "912345678",
-                new Direccion("Av. Los Pinos", "Santiago", "Metropolitana")));
-        entidades.add(new Proveedores("Carlos", "Soto", "6.543.210-1", 50, "Transporte"));
-        entidades.add(new Vehiculos("Bus", 40, "ABCD-123"));
-
+    // === Cargar clientes desde archivo ===
+    public void cargarClientesDesdeArchivo(String rutaArchivo) {
+        clientesArchivo = LectorClientes.cargarClientes(rutaArchivo);
     }
 
-    public void mostrarEntidades() {
-        for (Registrable entidad : entidades) {
-            System.out.println(entidad);
+    // === Ingreso manual de Personal ===
+    public void ingresarPersonalManual() {
+        String nombre = JOptionPane.showInputDialog("Ingrese nombre del personal:");
+        String rutStr = JOptionPane.showInputDialog("Ingrese RUT del personal (ej: 12.345.678-9):");
+        String telefono = JOptionPane.showInputDialog("Ingrese teléfono del personal:");
+        String email = JOptionPane.showInputDialog("Ingrese email del personal:");
+        String calle = JOptionPane.showInputDialog("Ingrese calle del personal:");
+        String ciudad = JOptionPane.showInputDialog("Ingrese ciudad del personal:");
+        String region = JOptionPane.showInputDialog("Ingrese región del personal:");
+        String cargo = JOptionPane.showInputDialog("Ingrese cargo del personal:");
 
-            // Lógica diferenciada con instanceof
-            if (entidad instanceof Guias) {
-                System.out.println("→ Este guía presta el servicio: " + ((Guias) entidad).getServicio());
-            } else if (entidad instanceof Operadores) {
-                System.out.println("→ Este operador presta el servicio: " + ((Operadores) entidad).getServicio());
-            } else if (entidad instanceof Personal) {
-                System.out.println("→ Teléfono de contacto: " + ((Personal) entidad).getTelefono());
-            } else if (entidad instanceof Clientes) {
-                System.out.println("→ Dirección del cliente: " + ((Clientes) entidad).getDireccion());
-            } else if (entidad instanceof Proveedores) {
-                System.out.println("→ Giro del proveedor: " + ((Proveedores) entidad).getGiro());
-            } else if (entidad instanceof Vehiculos) {
-                System.out.println("→ Tipo de vehículo: " + ((Vehiculos) entidad).getTipo());
-            }
+        try {
+            Rut rutObj = new Rut(rutStr);
+            Direccion dirObj = new Direccion(calle, ciudad, region);
+            Personal personal = new Personal(nombre, rutObj, telefono, email, dirObj, cargo);
+            entidadesManuales.add(personal);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error al crear Personal: " + e.getMessage());
         }
+    }
+
+    // === Ingreso manual de Proveedor ===
+    public void ingresarProveedorManual() {
+        String nombre = JOptionPane.showInputDialog("Ingrese nombre del proveedor:");
+        String rutStr = JOptionPane.showInputDialog("Ingrese RUT del proveedor (ej: 15.933.635-2):");
+        String telefono = JOptionPane.showInputDialog("Ingrese teléfono del proveedor:");
+        String email = JOptionPane.showInputDialog("Ingrese email del proveedor:");
+        String servicio = JOptionPane.showInputDialog("Ingrese servicio que ofrece el proveedor:");
+        String calle = JOptionPane.showInputDialog("Ingrese calle del proveedor:");
+        String ciudad = JOptionPane.showInputDialog("Ingrese ciudad del proveedor:");
+        String region = JOptionPane.showInputDialog("Ingrese región del proveedor:");
+
+        try {
+            Rut rutObj = new Rut(rutStr);
+            Direccion dirObj = new Direccion(calle, ciudad, region);
+            Proveedores proveedor = new Proveedores(nombre, rutObj, telefono, email, dirObj, servicio);
+            entidadesManuales.add(proveedor);
+        } catch (Exception e) {
+            JOptionPane.showMessageDialog(null, "Error al crear Proveedor: " + e.getMessage());
+        }
+    }
+
+    // === Mostrar resumen de entidades ingresadas manualmente ===
+    public void mostrarResumenIngresados() {
+        if (entidadesManuales.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "No se ingresaron entidades manualmente.");
+            return;
+        }
+        StringBuilder resumen = new StringBuilder("=== Entidades ingresadas manualmente ===\n");
+        for (Registrable entidad : entidadesManuales) {
+            resumen.append(entidad.toString()).append("\n");
+        }
+        JOptionPane.showMessageDialog(null, resumen.toString(), "Resumen Manual", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // === Mostrar resumen de clientes cargados desde archivo ===
+    public void mostrarResumenArchivo() {
+        if (clientesArchivo.isEmpty()) {
+            JOptionPane.showMessageDialog(null, "No se encontraron clientes en el archivo.");
+            return;
+        }
+        StringBuilder resumenArchivo = new StringBuilder("=== Clientes cargados desde archivo ===\n");
+        for (Cliente c : clientesArchivo) {
+            resumenArchivo.append(c.toString()).append("\n");
+        }
+        JOptionPane.showMessageDialog(null, resumenArchivo.toString(), "Clientes Archivo", JOptionPane.INFORMATION_MESSAGE);
     }
 }

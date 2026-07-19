@@ -1,32 +1,41 @@
 package model.DatosClientes;
 
-import util.RutInvalidoExeption;
+import util.RutInvalidoException;
 
 /**
- * Clase que representa el rut de clientes
+ * Clase que representa un RUT chileno.
+ * Valida el formato y separa el número del dígito verificador.
  */
-
 public class Rut {
+    private String numero; // parte numérica sin puntos
+    private char dv;       // dígito verificador
 
-    private String numero;
-
-
-
-    public Rut(String numeroRUT) throws RutInvalidoExeption {
-        if (!numeroRUT.matches("[0-9]+-[0-9kK]")) {
-            throw new RutInvalidoExeption("Formato de Rut no valido.");
+    public Rut(String valor) {
+        if (!esValido(valor)) {
+            throw new RutInvalidoException("RUT inválido: " + valor);
         }
-        this.numero = numeroRUT;
+        String[] partes = valor.split("-");
+        this.numero = partes[0].replace(".", ""); // elimina puntos
+        this.dv = partes[1].charAt(0);
     }
 
+    /** Devuelve la parte numérica del RUT */
     public String getNumero() {
         return numero;
     }
 
+    /** Devuelve el dígito verificador */
+    public char getDv() {
+        return dv;
+    }
+
     @Override
     public String toString() {
-        return "Rut{" +
-                "numero='" + numero + '\'' +
-                '}';
+        return numero + "-" + dv;
+    }
+
+    /** Validación básica de formato */
+    private boolean esValido(String rut) {
+        return rut != null && rut.matches("\\d{1,2}\\.\\d{3}\\.\\d{3}-[\\dkK]");
     }
 }
